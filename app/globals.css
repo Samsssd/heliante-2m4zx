@@ -1,30 +1,40 @@
 @import "tailwindcss";
 
 /*
- * DESIGN TOKEN CONTRACT — the names below are load-bearing.
- * Pre-baked pages (/auth) and platform components style themselves ONLY with
- * these variables, so a redesign = redefining their values here. When you
- * restyle the app, KEEP every token name (change the values freely) and keep
- * the @theme inline mapping so Tailwind utilities like bg-primary keep working.
+ * DESIGN TOKEN CONTRACT — Heliante
+ * Warm ivory base, sand surfaces, charcoal ink, sage olive primary, terracotta accent.
+ * Editorial serif display + clean sans body. Natural, calm, rooted.
  */
 :root {
-  --background: #fdfcfa;
-  --foreground: #1c1917;
+  --font-geist-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-geist-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  --font-display: "Big Caslon", "Book Antiqua", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --background: #faf6f0;
+  --foreground: #2a2a26;
   --card: #ffffff;
-  --card-foreground: #1c1917;
-  --muted: #f5f3f0;
-  --muted-foreground: #78716c;
-  --border: #e7e2dc;
-  --input: #e7e2dc;
-  --primary: #1c1917;
-  --primary-foreground: #fdfcfa;
-  --secondary: #f5f3f0;
-  --secondary-foreground: #1c1917;
-  --accent: #ea683c;
-  --accent-foreground: #ffffff;
-  --destructive: #dc2626;
-  --ring: #ea683c;
+  --card-foreground: #2a2a26;
+  --muted: #f2ebe0;
+  --muted-foreground: #7a7468;
+  --border: #e6ddd0;
+  --input: #e6ddd0;
+  --primary: #6b7f4e;
+  --primary-foreground: #faf6f0;
+  --secondary: #f2ebe0;
+  --secondary-foreground: #2a2a26;
+  --accent: #c4825a;
+  --accent-foreground: #faf6f0;
+  --destructive: #b4452f;
+  --ring: #c4825a;
   --radius: 0.75rem;
+
+  --ink-soft: #4a4a43;
+  --olive-deep: #566039;
+  --terracotta-soft: #d49a78;
+  --sand-deep: #e8dcc8;
+  --ivory-warm: #faf6f0;
 }
 
 @theme inline {
@@ -47,11 +57,91 @@
   --radius-app: var(--radius);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
+@keyframes heliante-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.04); opacity: 1; }
+}
+
+@keyframes heliante-drift {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1.5deg); }
+}
+
+@keyframes heliante-petal-left {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-6px); }
+}
+
+@keyframes heliante-petal-right {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(6px); }
+}
+
+@keyframes heliante-fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heliante-sun-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@property --heliante-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
